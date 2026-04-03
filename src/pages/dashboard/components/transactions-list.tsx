@@ -22,7 +22,7 @@ export function TransactionsList() {
   const allTransactions = [defaultTransaction, ...transactions];
 
   return (
-    <Card className="p-6 rounded-md shadow-md bg-gradient-to-r from-slate-900 to-slate-800 text-white">
+    <Card className="p-6 rounded-md shadow-md bg-linear-to-r from-slate-900 to-slate-800 text-white">
       <div className="flex justify-between items-center">
         <h3 className="text-sm opacity-80">Transações</h3>
         <span className="text-xs bg-white/10 px-2 py-1 rounded-full">
@@ -53,7 +53,7 @@ export function TransactionsList() {
 
                 <div className="flex flex-col">
                   <span className="text-sm font-medium">
-                    {isDeposit ? t.senderName || "Entrada" : "Pagamento"}
+                    {isDeposit ? defaultTransaction.senderName || "Entrada" : "Pagamento"}
                   </span>
 
                   <span className="text-xs text-white/60">
