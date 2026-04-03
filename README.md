@@ -1,77 +1,79 @@
-<<<<<<< HEAD
-# React + TypeScript + Vite
+# Segurança do Aplicativo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 1. Proteção contra Engenharia Reversa
+### Como proteger:
 
-Currently, two official plugins are available:
+- **Obfuscação de código**
+  - Deixa o código confuso e difícil de entender sem mudar o funcionamento.
+  - No JavaScript/TypeScript, podemos usar:
+    - Minificação (Terser, Webpack, Esbuild)
+    - Obfuscator.io ou javascript-obfuscator
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Não colocar segredos no frontend**
+  - Nunca guardar senhas, chaves ou tokens secretos no navegador.
+  - Sempre enviar dados sensíveis via backend seguro.
 
-## React Compiler
+- **Verificações de integridade**
+  - Checar se o site foi modificado ou está em um ambiente suspeito.
+  - Mais comum em apps mobile, mas ajuda a dificultar ataques na web.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 2. Proteção contra Vazamento de Dados
+### Como proteger:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Criptografia**
+  - **Em trânsito:** sempre usar HTTPS para proteger dados enviados pelo app.
+  - **Em repouso:** criptografar senhas (bcrypt) e dados importantes no banco.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Tokens seguros**
+  - Usar JWT com tempo de expiração curto.
+  - Evitar guardar tokens no `localStorage`;
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Controle de acesso**
+  - Verificar sempre no backend se o usuário tem permissão para cada ação.
+  - Nunca confiar apenas no frontend.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Monitoramento**
+  - Registrar acessos suspeitos.
+  - Detectar tentativas de uso indevido.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Minimizar dados expostos**
+  - Não enviar dados que o usuário não precisa.
+  - Aplicar o **princípio do menor privilégio**.
+  - Sempre validar a informação que está indo para o Front-end
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-=======
-# jobz-talents-bank
->>>>>>> af7d1e07546484f0454c316a3c28406121778ce2
+## Projeto
+
+**Fazendo clone com git na máquina**
+- Primeiro passo é ter Git e NodeJS na máquina
+- Você vai dar o comando: git clone https://github.com/4zeved0/bank-repo.git
+- Você vai acessar a pasta raiz do projeto, abrir no terminal e dar o comando **npm i** para instalar as dependências
+- Você vai conseguir executar o código utilizando **npm run dev**
+- Para fazer o teste com Vitest você pode utilizar **npm run test**
+
+**Funções criadas**
+- Você consegue logar utilizando os dados **admin@email.com** e a senha **123456**
+- Você será direcionado para Dashboard onde poderá verificar as opções ou encerrar a sessão
+- No Dashboard você pode realizar uma transferência inserindo "Nome do Destinatário", "Chave Pix" e "Valor" (Lembrando que são dados ficticios)
+- Ao tentar realizar a transferência você vai precisar colocar a senha **123456** a mesma de login para autenticar a transferência
+- Ao realizar a transferência os dados do Dashboard serão atualizados
+- Para uma melhor experiência foi criado algumas sections ficticias
+
+**Stacks utilizadas**
+- React + TypeScript
+- Vite
+- TailwindCSS + CVA
+- shadcn/ui + Radix UI
+- React Router Dom
+- React Query
+- Zustand
+- React Hook Form + Zod
+- Axios
+- Vitest
+
+**Testes**
+- Fluxos testados com Vitest
+- Exemplo: login, logout, depósito e transferência funcionando corretamente

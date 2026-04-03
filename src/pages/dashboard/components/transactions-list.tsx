@@ -1,5 +1,6 @@
 import { Card } from "../../../components/ui/card";
 import { useBankStore } from "../../../store/bank.store";
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 
 export function TransactionsList() {
   const transactions = useBankStore((s) => s.transactions);
@@ -11,51 +12,63 @@ export function TransactionsList() {
   const defaultTransaction = {
     id: "default-1",
     type: "deposit",
-    amount: 1000,
+    amount: 1350,
     date: yesterday.toISOString(),
-    senderName: "Empresa Fictícia XYZ", // adiciona o remetente
+    senderName: "Empresa Fictícia XYZ",
   };
 
   const allTransactions = [defaultTransaction, ...transactions];
 
   return (
-    <Card className="p-5 rounded-md bg-white shadow-md">
-      <h3 className="text-lg font-semibold mb-4 text-gray-800">Transações</h3>
+    <Card className="p-6 rounded-md shadow-md bg-linear-to-r from-slate-900 to-slate-800 text-white">
+      <div className="flex justify-between items-center">
+        <h3 className="text-sm opacity-80">Transações</h3>
+        <span className="text-xs bg-white/10 px-2 py-1 rounded-full">
+          {allTransactions.length} itens
+        </span>
+      </div>
 
-      {allTransactions.length === 0 && (
-        <p className="text-sm text-gray-500">Nenhuma transação ainda</p>
-      )}
-
-      <div className="space-y-3">
+      <div className="mt-5 space-y-3">
         {allTransactions.map((t) => {
           const isDeposit = t.type === "deposit";
 
           return (
             <div
               key={t.id}
-              className="flex justify-between items-center p-4 rounded-xl bg-gray-50 border border-gray-200 hover:bg-gray-100 hover:scale-[1.01] transition-all"
+              className="flex justify-between items-center p-3 rounded-lg bg-white/5 hover:bg-white/10 transition"
             >
-              <div className="flex flex-col">
-                <span className="text-sm text-gray-700 capitalize">{t.type}</span>
-                <span className="text-xs text-gray-500">
-                  {new Date(t.date).toLocaleString()}
-                </span>
+              <div className="flex items-center gap-3">
+                <div
+                  className={`p-2 rounded-md ${isDeposit ? "bg-green-500/20" : "bg-red-500/20"
+                    }`}
+                >
+                  {isDeposit ? (
+                    <ArrowDownLeft className="w-4 h-4 text-green-400" />
+                  ) : (
+                    <ArrowUpRight className="w-4 h-4 text-red-400" />
+                  )}
+                </div>
 
-                {isDeposit && "senderName" in t && (
-                  <span className="text-xs text-gray-500">
-                    Recebido de: {t.senderName}
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium">
+                    {isDeposit
+                      ? defaultTransaction.senderName || "Entrada"
+                      : "Pagamento"}
                   </span>
-                )}
 
-                {!isDeposit && "recipientName" in t && (
-                  <span className="text-xs text-gray-500">
-                    Enviado para: {t.recipientName}
+                  <span className="text-xs text-white/60">
+                    {new Date(t.date).toLocaleDateString()} •{" "}
+                    {new Date(t.date).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </span>
-                )}
+                </div>
               </div>
 
               <span
-                className={`font-semibold text-lg md:text-start text-end ${isDeposit ? "text-green-500" : "text-red-500"}`}
+                className={`font-semibold text-sm ${isDeposit ? "text-green-400" : "text-red-400"
+                  }`}
               >
                 {isDeposit ? "+" : "-"} R$ {t.amount.toFixed(2)}
               </span>

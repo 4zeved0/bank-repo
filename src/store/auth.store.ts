@@ -28,7 +28,7 @@ export const useAuthStore = create<AuthState>()(
         }),
     }),
     {
-      name: "auth-storage", // 🔥 localStorage key
+      name: "auth-storage",
     }
   )
 );

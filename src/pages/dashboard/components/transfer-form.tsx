@@ -1,21 +1,18 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { useBankStore } from "../../../store/bank.store";
 import { Input } from "../../../components/ui/input";
 import { Button } from "../../../components/ui/button";
 import { Card } from "../../../components/ui/card";
 import { toast } from "sonner";
 import { PasswordDialog } from "../../../components/ui/password-dialog";
+import { Send, AlertTriangle } from "lucide-react";
 
-const schema = z.object({
-  recipientName: z.string().min(1, "Nome do destinatário é obrigatório"),
-  pixKey: z.string().min(1, "Chave PIX é obrigatória"),
-  amount: z.number().min(0.01, "Valor inválido"),
-});
-
-type FormData = z.infer<typeof schema>;
+type FormData = {
+  recipientName: string;
+  pixKey: string;
+  amount: number;
+};
 
 export function TransferForm() {
   const transfer = useBankStore((s) => s.transfer);
@@ -27,12 +24,18 @@ export function TransferForm() {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
-  });
+    watch,
+    formState: { isSubmitting },
+  } = useForm<FormData>();
+
+  const amount = watch("amount");
 
   function onSubmit(data: FormData) {
+    if (!data.recipientName || !data.pixKey || !data.amount) {
+      toast.error("Favor preencher todos os campos");
+      return;
+    }
+
     setPendingData(data);
     setOpen(true);
   }
@@ -44,12 +47,13 @@ export function TransferForm() {
     }
 
     if (pendingData) {
-      // Passando os 3 parâmetros necessários
-      transfer(pendingData.amount, pendingData.recipientName, pendingData.pixKey);
+      transfer(
+        pendingData.amount,
+        pendingData.recipientName,
+        pendingData.pixKey
+      );
 
-      toast.success("Transferência realizada", {
-        description: `R$ ${pendingData.amount.toFixed(2)} enviados para ${pendingData.recipientName} (${pendingData.pixKey})`,
-      });
+      toast.success("Transferência realizada");
 
       reset();
       setPendingData(null);
@@ -58,60 +62,58 @@ export function TransferForm() {
 
   return (
     <>
-      <Card className="p-6 rounded-md bg-white shadow-md space-y-5 h-full">
-        <h3 className="text-lg font-semibold text-gray-800">Transferir</h3>
+      <Card className="p-6 rounded-xl shadow-md bg-gray-50 text-gray-900 space-y-5">
+        <div className="flex justify-between items-center">
+          <h3 className="text-lg font-semibold">Transferir via PIX</h3>
+          <Send className="w-5 h-5 text-gray-400" />
+        </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="space-y-2">
-            <Input
-              type="text"
-              placeholder="Nome do destinatário"
-              {...register("recipientName")}
-            />
-            {errors.recipientName && (
-              <p className="px-2 py-2 rounded-md bg-red-100 text-red-600 border border-red-200">
-                {errors.recipientName.message}
-              </p>
-            )}
+          <Input
+            type="text"
+            placeholder="Nome do destinatário"
+            className="bg-white border-gray-200 text-gray-900 placeholder-gray-400"
+            {...register("recipientName")}
+          />
 
-            <Input
-              type="text"
-              placeholder="Chave PIX"
-              {...register("pixKey")}
-            />
-            {errors.pixKey && (
-              <p className="px-2 py-2 rounded-md bg-red-100 text-red-600 border border-red-200">
-                {errors.pixKey.message}
-              </p>
-            )}
+          <Input
+            type="text"
+            placeholder="Chave PIX"
+            className="bg-white border-gray-200 text-gray-900 placeholder-gray-400"
+            {...register("pixKey")}
+          />
 
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                R$
+          <Input
+            type="number"
+            step="0.01"
+            placeholder="Valor"
+            className="bg-white border-gray-200 text-gray-900 placeholder-gray-400"
+            {...register("amount", { valueAsNumber: true })}
+          />
+
+          {amount > 0 && (
+            <div className="p-3 rounded-lg bg-gray-100 text-sm text-gray-700">
+              Você está transferindo{" "}
+              <span className="font-semibold">
+                R$ {amount.toFixed(2)}
               </span>
-
-              <Input
-                type="number"
-                step="0.01"
-                min={0}
-                placeholder="0,00"
-                className="pl-10 h-12 text-lg"
-                {...register("amount", { valueAsNumber: true })}
-              />
             </div>
-            {errors.amount && (
-              <p className="px-2 py-2 rounded-md bg-red-100 text-red-600 border border-red-200">
-                Por favor verifique as informações.
-              </p>
-            )}
+          )}
+
+          <div className="flex items-start gap-2 p-3 rounded-lg bg-red-50 text-yellow-700 text-sm">
+            <AlertTriangle className="w-4 h-4 mt-0.5" />
+            <span>
+              Esta transferência é instantânea e não pode ser desfeita.
+              Verifique os dados antes de confirmar.
+            </span>
           </div>
 
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 cursor-pointer"
+            className="w-full h-12 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition cursor-pointer"
           >
-            Transferir
+            Confirmar transferência
           </Button>
         </form>
       </Card>

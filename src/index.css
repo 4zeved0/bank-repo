@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Light Theme */
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
@@ -16,24 +15,6 @@
 
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-}
-
-/* Dark Theme */
-.dark {
-  --background: #09090b;
-  --foreground: #f4f4f5;
-
-  --border: #27272a;
-  --input: #18181b;
-
-  --primary: #8b5cf6;
-  --primary-foreground: #ffffff;
-
-  --accent: #a855f7;
-  --accent-foreground: #ffffff;
-
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
 }
 
 input[type="number"]::-webkit-outer-spin-button,

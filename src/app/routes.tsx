@@ -4,10 +4,18 @@ import { PageLoader } from "../components/ui/page-loader";
 import { Suspense, lazy } from "react";
 import type { ReactNode } from "react";
 
-
-// Lazy load (melhora performance)
 const LoginPage = lazy(() => import("../pages/login"));
 const Dashboard = lazy(() => import("../pages/dashboard"));
+
+function PublicRoute({ children }: { children: ReactNode }) {
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return children;
+}
 
 function PrivateRoute({ children }: { children: ReactNode }) {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -20,11 +28,20 @@ function PrivateRoute({ children }: { children: ReactNode }) {
 }
 
 export function AppRoutes() {
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+
   return (
     <BrowserRouter>
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<LoginPage />} />
+          <Route
+            path="/"
+            element={
+              <PublicRoute>
+                <LoginPage />
+              </PublicRoute>
+            }
+          />
 
           <Route
             path="/dashboard"
@@ -32,6 +49,16 @@ export function AppRoutes() {
               <PrivateRoute>
                 <Dashboard />
               </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="*"
+            element={
+              <Navigate
+                to={isAuthenticated ? "/dashboard" : "/"}
+                replace
+              />
             }
           />
         </Routes>
