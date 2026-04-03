@@ -48,7 +48,7 @@ export function UserAvatarMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 rounded-xl bg-white shadow-lg text-gray-900 z-50 overflow-hidden animate-fade-in">
+        <div className="absolute right-0 mt-2 w-80 rounded-xl bg-white shadow-md text-gray-900 z-50 overflow-hidden animate-fade-in">
           <div className="p-4 flex items-center gap-3 bg-linear-to-r from-gray-100 to-white">
             <div className="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-lg">
               {userData.name[0]}
@@ -110,7 +110,7 @@ export function UserAvatarMenu() {
 
           <button
             onClick={logout}
-            className="w-full py-2 cursor-pointer text-white bg-red-500 hover:bg-red-600 transition-colors font-medium"
+            className="w-full py-2 cursor-pointer text-white bg-(--primary) hover:brightness-90 transition-colors font-medium"
           >
             Sair
           </button>

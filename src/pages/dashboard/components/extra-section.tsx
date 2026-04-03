@@ -33,13 +33,13 @@ export function ExtraSection() {
         {features.map((f, i) => (
           <Card
             key={i}
-            className="p-8 flex flex-col items-start gap-6 border-0 shadow-lg hover:shadow-xl transition-transform duration-300 rounded-2xl hover:-translate-y-1 bg-white"
+            className="p-8 flex flex-col items-center gap-6 border-0 shadow-md hover:shadow-xl transition-transform duration-300 rounded-2xl hover:-translate-y-1 bg-white"
           >
             <div className={`p-4 rounded-full ${f.color} mb-3`}>
               <f.icon className="w-6 h-6" />
             </div>
             <h4 className="text-xl font-semibold text-gray-900">{f.title}</h4>
-            <p className="text-gray-500 text-base">{f.desc}</p>
+            <p className="text-gray-500 text-base text-center">{f.desc}</p>
           </Card>
         ))}
       </div>

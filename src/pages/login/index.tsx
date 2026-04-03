@@ -37,9 +37,9 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md p-10 space-y-6 bg-white/80 backdrop-blur-sm border border-gray-200 shadow-lg rounded-2xl">
+      <Card className="w-full max-w-md p-10 space-y-6 ">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold text-gray-800">MarkBank</h1>
+          <h1 className="text-2xl font-bold text-gray-800">Bem-vindo ao <span className="text-(--primary)">MarkBank</span></h1>
           <p className="text-sm text-gray-500">
             Faça login para acessar sua conta
           </p>
@@ -64,7 +64,8 @@ export default function LoginPage() {
 
           <Button
             type="submit"
-            className="w-full bg-gray-800 text-white hover:bg-gray-700 transition"
+            className="w-full bg-(--primary) text-white hover:brightness-90 cursor-pointer
+             transition"
             disabled={isPending}
           >
             {isPending ? "Entrando..." : "Entrar"}

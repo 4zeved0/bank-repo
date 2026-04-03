@@ -86,9 +86,13 @@ export function TransferForm() {
           <Input
             type="number"
             step="0.01"
+            min="0"
             placeholder="Valor"
             className="bg-white border-gray-200 text-gray-900 placeholder-gray-400"
-            {...register("amount", { valueAsNumber: true })}
+            {...register("amount", {
+              valueAsNumber: true,
+              min: { value: 0, message: "O valor não pode ser negativo" }
+            })}
           />
 
           {amount > 0 && (
@@ -111,7 +115,7 @@ export function TransferForm() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition cursor-pointer"
+            className="w-full h-12 bg-(--primary) hover:brightness-90 text-white font-semibold rounded-lg transition cursor-pointer"
           >
             Confirmar transferência
           </Button>

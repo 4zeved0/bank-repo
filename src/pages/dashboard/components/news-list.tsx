@@ -41,7 +41,7 @@ export function NewsList() {
         {news.map((item, i) => (
           <Card
             key={i}
-            className="group overflow-hidden rounded-xl bg-white shadow-sm border border-gray-100 transition-transform duration-300 hover:shadow-lg hover:scale-[1.02] cursor-pointer"
+            className="group overflow-hidden rounded-xl bg-white shadow-sm border border-gray-100 transition-transform duration-300 hover:shadow-md hover:scale-[1.02] cursor-pointer"
           >
             <div className="relative h-48 overflow-hidden rounded-t-xl">
               <img

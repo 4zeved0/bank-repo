@@ -8,6 +8,7 @@ export function TransactionsList() {
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   yesterday.setHours(14, 30);
+  const fakeDate = new Date(2026, 1, 31);
 
   const defaultTransaction = {
     id: "default-1",
