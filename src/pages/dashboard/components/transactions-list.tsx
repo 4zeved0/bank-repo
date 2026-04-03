@@ -5,23 +5,24 @@ import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 export function TransactionsList() {
   const transactions = useBankStore((s) => s.transactions);
 
+  // Data de ontem
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   yesterday.setHours(14, 30);
-  const fakeDate = new Date(2026, 1, 31);
 
+  // Transação padrão
   const defaultTransaction = {
     id: "default-1",
     type: "deposit",
     amount: 1350,
-    date: yesterday.toISOString(),
+    date: new Date(2026, 1, 22, 14, 30).toISOString(),
     senderName: "Empresa Fictícia XYZ",
   };
 
   const allTransactions = [defaultTransaction, ...transactions];
 
   return (
-    <Card className="p-6 rounded-md shadow-md bg-linear-to-r from-slate-900 to-slate-800 text-white">
+    <Card className="p-6 rounded-md shadow-md bg-gradient-to-r from-slate-900 to-slate-800 text-white">
       <div className="flex justify-between items-center">
         <h3 className="text-sm opacity-80">Transações</h3>
         <span className="text-xs bg-white/10 px-2 py-1 rounded-full">
@@ -52,9 +53,7 @@ export function TransactionsList() {
 
                 <div className="flex flex-col">
                   <span className="text-sm font-medium">
-                    {isDeposit
-                      ? defaultTransaction.senderName || "Entrada"
-                      : "Pagamento"}
+                    {isDeposit ? t.senderName || "Entrada" : "Pagamento"}
                   </span>
 
                   <span className="text-xs text-white/60">
