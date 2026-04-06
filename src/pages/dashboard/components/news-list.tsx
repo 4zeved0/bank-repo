@@ -1,7 +1,15 @@
 import { Card } from "../../../components/ui/card";
 import { ArrowUpRight, Newspaper } from "lucide-react";
 
-const news = [
+interface NewsItem {
+  title: string;
+  desc: string;
+  tag: string;
+  date: string;
+  image: string;
+}
+
+const MARKET_NEWS: NewsItem[] = [
   {
     title: "Selic pode cair este mês",
     desc: "Economistas apontam redução da taxa básica com impacto no crédito e consumo nacional.",
@@ -27,66 +35,78 @@ const news = [
 
 export function NewsList() {
   return (
-    <div className="space-y-8 py-4">
-      <div className="flex justify-between items-end px-1">
+    <section className="space-y-8 py-6" aria-labelledby="news-heading">
+      {/* Header da Seção */}
+      <header className="flex justify-between items-end px-1">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-indigo-600">
-            <Newspaper className="w-5 h-5" />
-            <h3 className="text-xl font-bold text-slate-900 tracking-tight">Market Insights</h3>
+            <Newspaper className="w-5 h-5" aria-hidden="true" />
+            <h3 id="news-heading" className="text-xl font-black text-slate-900 tracking-tight uppercase">
+              Market Insights
+            </h3>
           </div>
           <p className="text-sm text-slate-500 font-medium">As últimas do mercado para suas decisões</p>
         </div>
-        <button className="text-xs font-bold text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer bg-indigo-50 px-4 py-2 rounded-xl">
+        <button
+          type="button"
+          className="text-[10px] font-black uppercase tracking-widest text-indigo-600 hover:bg-indigo-100 transition-colors cursor-pointer bg-indigo-50 px-5 py-2.5 rounded-xl outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
           Ver todas
         </button>
-      </div>
+      </header>
 
-      <div className="grid md:grid-cols-3 gap-8">
-        {news.map((item, i) => (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {MARKET_NEWS.map((item) => (
           <Card
-            key={i}
-            className="group overflow-hidden rounded-4xl bg-white border-none shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 cursor-pointer flex flex-col"
+            key={item.title}
+            className="group flex flex-col overflow-hidden rounded-[2.5rem] bg-white border-none shadow-sm hover:shadow-2xl hover:shadow-slate-200/60 transition-all duration-500 cursor-pointer"
           >
-            <div className="relative h-56 overflow-hidden">
+            <div className="relative h-52 w-full overflow-hidden">
               <img
                 src={item.image}
-                alt={item.title}
-                className="w-full h-full object-cover transition-transform duration-700 rounded-4xl"
+                alt=""
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-slate-900/40 to-transparent opacity-60 rounded-4xl" />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-900/60 to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
+
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1.5 bg-white/90 backdrop-blur-md text-slate-900 text-[10px] font-black uppercase tracking-widest rounded-lg shadow-sm">
+                <span className="px-3 py-1.5 bg-white/95 backdrop-blur-md text-slate-900 text-[9px] font-black uppercase tracking-[0.15em] rounded-lg shadow-lg">
                   {item.tag}
                 </span>
               </div>
             </div>
 
-            <div className="p-6 flex flex-col flex-1">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-1 h-1 rounded-full bg-slate-300" />
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">{item.date}</span>
+            {/* Conteúdo */}
+            <div className="p-7 flex flex-col flex-1 space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                  {item.date}
+                </span>
               </div>
 
-              <h4 className="text-lg font-bold text-slate-900 leading-snug group-hover:text-indigo-600 transition-colors mb-2">
-                {item.title}
-              </h4>
+              <div className="space-y-2">
+                <h4 className="text-lg font-bold text-slate-900 leading-tight group-hover:text-indigo-600 transition-colors">
+                  {item.title}
+                </h4>
+                <p className="text-sm text-slate-500 leading-relaxed line-clamp-2">
+                  {item.desc}
+                </p>
+              </div>
 
-              <p className="text-sm text-slate-500 leading-relaxed line-clamp-2 mb-6">
-                {item.desc}
-              </p>
-
-              <div className="mt-auto flex justify-between items-center pt-4 border-t border-slate-50">
-                <span className="text-xs font-black text-indigo-600 uppercase tracking-wider">
-                  Explorar
+              {/* Footer do Card */}
+              <div className="mt-auto pt-5 border-t border-slate-50 flex justify-between items-center">
+                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.2em]">
+                  Explorar conteúdo
                 </span>
-                <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:rotate-45" />
+                <div className="w-9 h-9 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center transition-all duration-500 group-hover:bg-indigo-600 group-hover:text-white group-hover:rotate-45">
+                  <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
             </div>
           </Card>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

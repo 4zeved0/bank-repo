@@ -1,3 +1,4 @@
+import { useMemo, useId } from "react";
 import { Card } from "../../../components/ui/card";
 import {
   BarChart,
@@ -6,33 +7,36 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Cell,
 } from "recharts";
 import { useBankStore } from "../../../store/bank.store";
 import { TrendingDown, Activity } from "lucide-react";
 
 export function ExpensesChart() {
   const transactions = useBankStore((s) => s.transactions);
+  const gradientId = useId();
 
-  const transfers = transactions.filter((t) => t.type === "transfer");
+  const { chartData, totalSpent } = useMemo(() => {
+    const transfers = transactions.filter((t) => t.type === "transfer");
+    const monthlyData: Record<string, number> = {};
 
-  const monthlyData: Record<string, number> = {};
-  transfers.forEach((t) => {
-    const date = new Date(t.date);
-    const month = date.toLocaleString("pt-BR", {
-      month: "short",
-    }).replace(".", "");
+    transfers.forEach((t) => {
+      const date = new Date(t.date);
+      const month = date
+        .toLocaleString("pt-BR", { month: "short" })
+        .replace(".", "");
 
-    if (!monthlyData[month]) monthlyData[month] = 0;
-    monthlyData[month] += t.amount;
-  });
+      monthlyData[month] = (monthlyData[month] || 0) + t.amount;
+    });
 
-  const data = Object.entries(monthlyData).map(([month, total]) => ({
-    month: month.toUpperCase(),
-    total,
-  }));
+    const data = Object.entries(monthlyData).map(([month, total]) => ({
+      month: month.toUpperCase(),
+      total,
+    }));
 
-  const totalSpent = transfers.reduce((acc, t) => acc + t.amount, 0);
+    const total = transfers.reduce((acc, t) => acc + t.amount, 0);
+
+    return { chartData: data, totalSpent: total };
+  }, [transactions]);
 
   return (
     <Card className="relative h-full min-h-96 p-8 bg-slate-950 border-none shadow-2xl rounded-4xl overflow-hidden group">
@@ -40,16 +44,22 @@ export function ExpensesChart() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-rose-500">
             <Activity className="w-4 h-4" />
-            <h3 className="text-xs font-black uppercase tracking-[0.2em]">Análise de Fluxo</h3>
+            <h3 className="text-xs font-black uppercase tracking-[0.2em]">
+              Análise de Fluxo
+            </h3>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Gastos Mensais</h2>
+          <h2 className="text-2xl font-bold text-white tracking-tight">
+            Gastos Mensais
+          </h2>
           <div className="flex items-center gap-2 mt-2">
             <span className="text-3xl font-black text-white tracking-tighter">
-              R$ {totalSpent.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+              R$ {totalSpent.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
             </span>
             <div className="flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20">
               <TrendingDown className="w-3 h-3 text-rose-500" />
-              <span className="text-[10px] font-bold text-rose-500 uppercase tracking-tighter">Saídas</span>
+              <span className="text-[10px] font-bold text-rose-500 uppercase tracking-tighter">
+                Saídas
+              </span>
             </div>
           </div>
         </div>
@@ -57,9 +67,12 @@ export function ExpensesChart() {
 
       <div className="relative z-10 h-55 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
+          <BarChart
+            data={chartData}
+            margin={{ top: 0, right: 0, left: -20, bottom: 0 }}
+          >
             <defs>
-              <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#fb7185" stopOpacity={1} />
                 <stop offset="100%" stopColor="#e11d48" stopOpacity={0.8} />
               </linearGradient>
@@ -69,13 +82,11 @@ export function ExpensesChart() {
               dataKey="month"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#64748b', fontSize: 10, fontWeight: 800 }}
+              tick={{ fill: "#64748b", fontSize: 10, fontWeight: 800 }}
               dy={15}
             />
 
-            <YAxis
-              hide={true}
-            />
+            <YAxis hide />
 
             <Tooltip
               cursor={{ fill: "rgba(255,255,255,0.03)" }}
@@ -86,10 +97,15 @@ export function ExpensesChart() {
                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">
                         Competência
                       </p>
-                      <p className="text-sm font-bold text-slate-900 mb-2">{payload[0].payload.month}</p>
+                      <p className="text-sm font-bold text-slate-900 mb-2">
+                        {payload[0].payload.month}
+                      </p>
                       <div className="pt-2 border-t border-slate-50">
                         <p className="text-xs font-black text-rose-600">
-                          R$ {Number(payload[0].value).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                          R${" "}
+                          {Number(payload[0].value).toLocaleString("pt-BR", {
+                            minimumFractionDigits: 2,
+                          })}
                         </p>
                       </div>
                     </div>
@@ -103,30 +119,14 @@ export function ExpensesChart() {
               dataKey="total"
               radius={[8, 8, 8, 8]}
               barSize={32}
-              fill="url(#barGradient)"
+              fill={`url(#${gradientId})`}
               className="transition-all duration-500 hover:opacity-80"
-            >
-              {data.map((index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill="url(#barGradient)"
-                />
-              ))}
-            </Bar>
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
-      <div className="absolute top-0 right-0 p-8">
-        <div className="flex gap-1">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="w-1 h-1 rounded-full bg-slate-800" />
-          ))}
-        </div>
-      </div>
-
       <div className="absolute -right-20 -top-20 w-64 h-64 bg-rose-500/10 rounded-full blur-[100px] pointer-events-none group-hover:bg-rose-500/15 transition-all duration-700" />
-      <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none" />
     </Card>
   );
 }

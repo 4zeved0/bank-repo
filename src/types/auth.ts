@@ -6,3 +6,11 @@ export type LoginDTO = {
 export type LoginResponse = {
   token: string;
 };
+
+export type AuthState = {
+  isAuthenticated: boolean;
+  token: string | null;
+
+  login: (token: string) => void;
+  logout: () => void;
+};

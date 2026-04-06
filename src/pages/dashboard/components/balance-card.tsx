@@ -1,6 +1,6 @@
 import { Card } from "../../../components/ui/card";
 import { useBankStore } from "../../../store/bank.store";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Eye, EyeOff, ArrowUpRight, ArrowDownLeft, Sparkles } from "lucide-react";
 
 export function BalanceCard() {
@@ -8,13 +8,15 @@ export function BalanceCard() {
   const transactions = useBankStore((s) => s.transactions);
   const [showBalance, setShowBalance] = useState(false);
 
-  const income = transactions
-    .filter((t) => t.type === "deposit")
-    .reduce((sum, t) => sum + t.amount, 0);
+  const income = useMemo(() =>
+    transactions.filter(t => t.type === "deposit").reduce((sum, t) => sum + t.amount, 0),
+    [transactions]
+  );
 
-  const expenses = transactions
-    .filter((t) => t.type === "transfer")
-    .reduce((sum, t) => sum + t.amount, 0);
+  const expenses = useMemo(() =>
+    transactions.filter(t => t.type === "transfer").reduce((sum, t) => sum + t.amount, 0),
+    [transactions]
+  );
 
   const [integerPart, decimalPart] = Math.abs(balance).toFixed(2).split(".");
 

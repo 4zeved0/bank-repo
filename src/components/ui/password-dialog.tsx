@@ -34,9 +34,9 @@ export function PasswordDialog({ open, onOpenChange, onConfirm }: Props) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
+        <Dialog.Overlay className="z-40 fixed inset-0 bg-black/40 backdrop-blur-sm" />
 
-        <Dialog.Content className="fixed top-1/2 left-1/2 w-[90%] max-w-sm -translate-x-1/2 -translate-y-1/2 bg-white border border-gray-200 rounded-xl p-6 shadow-xl space-y-6">
+        <Dialog.Content className="z-50 fixed top-1/2 left-1/2 w-[90%] max-w-sm -translate-x-1/2 -translate-y-1/2 bg-white border border-gray-200 rounded-xl p-6 shadow-xl space-y-6">
           <Dialog.Title className="text-lg font-semibold text-gray-900">
             Confirmar senha
           </Dialog.Title>

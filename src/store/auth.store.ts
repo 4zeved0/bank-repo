@@ -1,13 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { AuthState } from "../types/auth";
 
-type AuthState = {
-  isAuthenticated: boolean;
-  token: string | null;
-
-  login: (token: string) => void;
-  logout: () => void;
-};
 
 export const useAuthStore = create<AuthState>()(
   persist(

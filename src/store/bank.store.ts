@@ -1,21 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-
-type Transaction = {
-  id: string;
-  type: "deposit" | "transfer";
-  amount: number;
-  date: Date;
-  recipientName?: string;
-  pixKey?: string;
-};
-
-type BankState = {
-  balance: number;
-  transactions: Transaction[];
-  deposit: (amount: number) => void;
-  transfer: (amount: number, recipientName: string, pixKey: string) => void;
-};
+import type { BankState } from "../types/bank";
 
 export const useBankStore = create<BankState>()(
   persist(

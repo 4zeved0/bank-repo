@@ -14,8 +14,8 @@ import { LayoutDashboard, Bell, Search } from "lucide-react";
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100">
-      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/60 mb-6 lg:mb-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100">
+      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/60 mb-6 lg:mb-8 w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-20 flex items-center justify-between">
           <div className="flex items-center gap-4 lg:gap-8">
             <div className="flex items-center gap-2">
@@ -53,10 +53,10 @@ export default function Dashboard() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pb-20 space-y-8 lg:space-y-10">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 pb-20 space-y-8 lg:space-y-10 w-full box-border">
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-1">
-            <h1 className="text-3xl lg:text-5xl font-black tracking-tighter">Dashboard</h1>
+            <h1 className="text-3xl lg:text-5xl font-black tracking-tighter text-slate-900">Dashboard</h1>
             <p className="text-slate-500 font-medium text-base lg:text-lg">
               Gerencie seu patrimônio com a inteligência do <span className="text-indigo-600 font-bold">MarkBank</span>
             </p>
@@ -71,8 +71,8 @@ export default function Dashboard() {
           </div>
         </section>
 
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          <div className="lg:col-span-2 space-y-6 lg:space-y-8 flex flex-col">
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch overflow-hidden">
+          <div className="lg:col-span-2 space-y-6 lg:space-y-8 flex flex-col min-w-0">
             <BalanceCard />
             <InvoiceCard />
 
@@ -84,7 +84,7 @@ export default function Dashboard() {
             <ExpensesChart />
           </div>
 
-          <div className="space-y-6 lg:space-y-8 flex flex-col">
+          <div className="space-y-6 lg:space-y-8 flex flex-col min-w-0">
             <TransferForm />
             <FakeCard />
             <SummaryCard />

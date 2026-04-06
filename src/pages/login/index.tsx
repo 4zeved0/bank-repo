@@ -6,11 +6,7 @@ import { Input } from "../../components/ui/input";
 import { Button } from "../../components/ui/button";
 import { useState } from "react";
 import { LayoutDashboard, Lock, Mail, ArrowRight, ShieldCheck } from "lucide-react";
-
-type LoginFormData = {
-  email: string;
-  password: string;
-};
+import type { LoginFormData } from "./schema";
 
 export default function LoginPage() {
   const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>();
